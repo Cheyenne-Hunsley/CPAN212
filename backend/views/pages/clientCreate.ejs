@@ -1,0 +1,39 @@
+<section class="mb-3 d-flex gap-2">
+  <a class="btn btn-outline-secondary btn-sm" href="/clients">Back to Clients</a>
+  <a class="btn btn-outline-dark btn-sm" href="/">Home</a>
+</section>
+
+<h2 class="h5 mb-3">Create Client</h2>
+
+<% if (errors && errors.length) { %>
+  <div class="alert alert-danger">
+    <ul class="mb-0">
+      <% errors.forEach(e => { %><li><%= e %></li><% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<form class="card shadow-sm" method="POST" action="/clients">
+  <div class="card-body">
+    <div class="mb-3">
+      <label class="form-label">Full Name</label>
+      <input class="form-control" name="fullName" value="<%= form.fullName %>" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input class="form-control" type="email" name="email" value="<%= form.email %>" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Risk Category</label>
+      <select class="form-select" name="riskCategory">
+        <option <%= form.riskCategory === "Low" ? "selected" : "" %>>Low</option>
+        <option <%= form.riskCategory === "Medium" ? "selected" : "" %>>Medium</option>
+        <option <%= form.riskCategory === "High" ? "selected" : "" %>>High</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary">Create Client</button>
+  </div>
+</form>

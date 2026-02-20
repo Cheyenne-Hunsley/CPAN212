@@ -1,0 +1,21 @@
+<section class="mb-3 d-flex gap-2">
+  <a class="btn btn-outline-secondary btn-sm" href="/clients/<%= clientt.id %>">Back to Profile</a>
+  <a class="btn btn-outline-dark btn-sm" href="/clients">Clients</a>
+</section>
+
+<div class="alert alert-warning">
+  <strong>Confirm deletion:</strong> This will permanently remove the client record.
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <p class="mb-1"><strong>ID:</strong> <%= clientt.id %></p>
+    <p class="mb-1"><strong>Name:</strong> <%= clientt.fullName %></p>
+    <p class="mb-3"><strong>Email:</strong> <%= clientt.email %></p>
+
+    <form method="POST" action="/clients/<%= clientt.id %>/delete" class="d-flex gap-2">
+      <button class="btn btn-danger">Yes, Delete</button>
+      <a class="btn btn-outline-secondary" href="/clients/<%= clientt.id %>">Cancel</a>
+    </form>
+  </div>
+</div>

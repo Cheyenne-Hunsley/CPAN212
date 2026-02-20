@@ -1,0 +1,39 @@
+<section class="mb-3 d-flex gap-2">
+  <a class="btn btn-outline-secondary btn-sm" href="/clients/<%= clientt.id %>">Back to Profile</a>
+  <a class="btn btn-outline-dark btn-sm" href="/clients">Clients</a>
+</section>
+
+<h2 class="h5 mb-3">Edit Client (ID: <%= clientt.id %>)</h2>
+
+<% if (errors && errors.length) { %>
+  <div class="alert alert-danger">
+    <ul class="mb-0">
+      <% errors.forEach(e => { %><li><%= e %></li><% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<form class="card shadow-sm" method="POST" action="/clients/<%= clientt.id %>">
+  <div class="card-body">
+    <div class="mb-3">
+      <label class="form-label">Full Name</label>
+      <input class="form-control" name="fullName" value="<%= clientt.fullName %>" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input class="form-control" type="email" name="email" value="<%= clientt.email %>" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Risk Category</label>
+      <select class="form-select" name="riskCategory">
+        <option <%= clientt.riskCategory === "Low" ? "selected" : "" %>>Low</option>
+        <option <%= clientt.riskCategory === "Medium" ? "selected" : "" %>>Medium</option>
+        <option <%= clientt.riskCategory === "High" ? "selected" : "" %>>High</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary">Save Changes</button>
+  </div>
+</form>
